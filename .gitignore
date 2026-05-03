@@ -1,0 +1,34 @@
+# --- Сгенерированные файлы системой сборки Qt ---
+object_script.*.Release
+object_script.*.Debug
+*_plugin_import.cpp
+.qmake.cache
+.qmake.stash
+Makefile*
+*build-*
+*.moc
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+*_qmlcache.qrc
+*.qm
+*.prl
+
+# --- Файлы пользовательских настроек IDE (Qt Creator) ---
+*.pro.user*
+*.qbs.user*
+CMakeLists.txt.user*
+*.autosave
+*creator.user*
+
+# --- Стандартные C++ артефакты сборки ---
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe

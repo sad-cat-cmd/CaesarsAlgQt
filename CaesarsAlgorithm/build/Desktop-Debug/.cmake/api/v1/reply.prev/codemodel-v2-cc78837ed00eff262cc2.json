@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-1a148934bcfac6eb52c5.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.14"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "CaesarsAlgorithm",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "CaesarsAlgorithm::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-CaesarsAlgorithm-Debug-c74de0ea42b60de05509.json",
+					"name" : "CaesarsAlgorithm",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "CaesarsAlgorithm_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-CaesarsAlgorithm_autogen-Debug-184e4589995714c0b198.json",
+					"name" : "CaesarsAlgorithm_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "CaesarsAlgorithm_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-CaesarsAlgorithm_autogen_timestamp_deps-Debug-2f8ff0d5b12f36ad4c04.json",
+					"name" : "CaesarsAlgorithm_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/admin_/lab_information_security/lab_1/CaesarsAlgorithm/build/Desktop-Debug",
+		"source" : "/home/admin_/lab_information_security/lab_1/CaesarsAlgorithm"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}
