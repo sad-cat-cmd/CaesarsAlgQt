@@ -35,7 +35,7 @@ private:
     void initValuesOptionLineCmd() noexcept;
     QString getStrValueFromOption(QString strOption) noexcept;
 public:
-    Parser(ListCommandOption * ptrListCommandOption, QCoreApplication &app);
+    Parser(ListCommandOption * ptrListCommandOption, QCoreApplication &app, const QString & DescriptionProgram);
     void operation();
     ~Parser() noexcept;
 };

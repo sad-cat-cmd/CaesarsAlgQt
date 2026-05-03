@@ -21,8 +21,8 @@ void ExceptionLegacyParser::addMsgInbeginProgramUnit(QString addedString) noexce
     nameProgramUnit = newNameProgramUnit;
 }
 
-Parser::Parser(ListCommandOption * ptrListCommandOption, QCoreApplication &app)
-    try : BasicParserArgsCmd(ptrListCommandOption, app)
+Parser::Parser(ListCommandOption * ptrListCommandOption, QCoreApplication &app, const QString & DescriptionProgram)
+    try : BasicParserArgsCmd(ptrListCommandOption, app, DescriptionProgram)
 {}
 catch (ExceptionQCommandLineParser & exc)
 {
@@ -94,7 +94,7 @@ void Parser::checkOptions()
     QStringList setOption = getOption();
     for (int i = 0; i < requiredOption.size(); i++) {
         if (!setOption.at(i).contains(requiredOption.at(i))) {
-            throw ExceptionLegacyParser("Incorrect argumentation order", getCombineOption(), nameProgramUnit);
+            throw ExceptionLegacyParser("Неправильный порядок аргументов", getCombineOption(), nameProgramUnit);
         }
     }
 }

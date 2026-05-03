@@ -27,6 +27,13 @@ class ExceptionHelpVersionParsing : public std::exception {
     QString getNameProgramUnit() noexcept;
     void addMsgInbeginProgramUnit(QString addedString) noexcept;
 };
+class ReturnBasicParserException : public std::exception {
+    private:
+    int exeCode;
+    public:
+    ReturnBasicParserException(int executeCode) noexcept;
+    int getExecuteCode() noexcept;
+};
 
 struct UnitCommandOption
 {
@@ -35,7 +42,7 @@ private:
 public:
     UnitCommandOption(const UnitCommandOption &linkUnitCommandOption) noexcept;
     UnitCommandOption(QString PshortFlag , QString PlongFlag, QString PdescriptionFlag, QString PdescriptionName) noexcept;
-    QCommandLineOption GetQCommandLineOption() const noexcept;
+    QCommandLineOption getQCommandLineOption() const noexcept;
 };
 class ListCommandOption {
     private:
@@ -57,7 +64,10 @@ protected:
     QCommandLineParser * pQCommandLineParser;
     ListCommandOption * pListCommandOption;
 public:
-    BasicParserArgsCmd(ListCommandOption * ptrListCommandOption, QCoreApplication &app);
+    void showHelpInfo(int countOption) noexcept;
+    void showVersionInfo() noexcept;
+    inline int checkContainsUniqueOption (int & countArg, const QString & nameOption) noexcept;
+    BasicParserArgsCmd(ListCommandOption * ptrListCommandOption, QCoreApplication &app, const QString & DescriptionProgram);
     ~BasicParserArgsCmd() noexcept;
 };
 #endif // PARSERARGSCMD_H

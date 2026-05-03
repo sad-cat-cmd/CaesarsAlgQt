@@ -69,9 +69,10 @@ CryptAlg::CryptAlg(ValuesOptionLineCmd ** PpValuesOptionLineCmd)
 {}
 void CryptAlg::initValueOption() {
     QString namePogramUnit = "CryptAlg::initValueOption()";
-    if (!(*pValuesOptionLineCmd)->mode.compare( "crypt") and !(*pValuesOptionLineCmd)->mode.compare( "decrypt")) {throw ExceptionInputValueOption("--mode/-m",
-                                                                                                                                                  "Error: The value is not equal to encrypt or decrypt" ,
-                                                                                                                                                  namePogramUnit);}
+    if (!(*pValuesOptionLineCmd)->mode.compare( "crypt") and !(*pValuesOptionLineCmd)->mode.compare( "decrypt")) {
+        throw ExceptionInputValueOption("--mode/-m",
+            "Ошибка: значение должно быть crypt или decrypt" ,
+            namePogramUnit);}
     if ((*pValuesOptionLineCmd)->mode.compare( "crypt")) {
         codeOperation = 1;
     }
@@ -80,9 +81,10 @@ void CryptAlg::initValueOption() {
     }
     bool flagOkoperation;
     offset = (*pValuesOptionLineCmd)->offset.toInt(&flagOkoperation);
-    if (!flagOkoperation) {throw ExceptionInputValueOption("--shift/-s",
-                                                           "Error: The value is uncorrectable. ",
-                                                           namePogramUnit);}
+    if (!flagOkoperation) {
+        throw ExceptionInputValueOption("--shift/-s",
+                                        "Ошибка : некорректное значение",
+                                        namePogramUnit);}
     pFileTextInData = new FileTextInData((*pValuesOptionLineCmd)->pathInFile);
     pFileTextOutData = new FileTextOutData((*pValuesOptionLineCmd)->pathOutFile);
 

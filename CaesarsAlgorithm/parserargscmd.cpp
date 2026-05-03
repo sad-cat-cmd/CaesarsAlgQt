@@ -17,6 +17,14 @@ void ExceptionQCommandLineParser::addMsgInbeginProgramUnit(QString addedString) 
     nameProgramUnit = newNameProgramUnit;
 }
 
+ReturnBasicParserException::ReturnBasicParserException(int executeCode) noexcept
+    : exeCode(executeCode)
+{}
+int ReturnBasicParserException::getExecuteCode() noexcept
+{
+    return exeCode;
+}
+
 ExceptionHelpVersionParsing::ExceptionHelpVersionParsing(QString PoptionName, QString PmsgExc, QString PnameProgramUnit) noexcept :
     optionName(PoptionName), msgExc(PmsgExc), nameProgramUnit(PnameProgramUnit)
 {}
@@ -42,7 +50,7 @@ UnitCommandOption::UnitCommandOption(QString PshortFlag , QString PlongFlag, QSt
     : QCLO(QStringList() << PshortFlag << PlongFlag,
            QCoreApplication::translate(PdescriptionName.toLocal8Bit().data(), PdescriptionFlag.toLocal8Bit().data()))
 {}
-QCommandLineOption UnitCommandOption::GetQCommandLineOption() const noexcept
+QCommandLineOption UnitCommandOption::getQCommandLineOption() const noexcept
 {
     return QCLO;
 }
@@ -53,7 +61,6 @@ ListCommandOption::ListCommandOption() noexcept
 void ListCommandOption::PushBack(QString PshortFlag , QString PlongFlag, QString PdescriptionFlag, QString PdescriptionName) noexcept
 {
     UnitCommandOption * newUnitCommandOption = new UnitCommandOption(PshortFlag, PlongFlag, PdescriptionFlag, PdescriptionName);
-    //UnitCommandOption TempUnitCommandOption(PshortFlag, PlongFlag, PdescriptionFlag, PdescriptionName);
     listComandOption.insert(listComandOption.size(),newUnitCommandOption);
 }
 qsizetype ListCommandOption::getSize() noexcept
@@ -75,8 +82,8 @@ ListCommandOption::~ListCommandOption()
     }
 }
 
-BasicParserArgsCmd::BasicParserArgsCmd(ListCommandOption *ptrListCommandOption, QCoreApplication &app)
-    : basicDescription("helper"), pListCommandOption (ptrListCommandOption), lApp(app)
+BasicParserArgsCmd::BasicParserArgsCmd(ListCommandOption *ptrListCommandOption, QCoreApplication &app, const QString & DescriptionProgram)
+    : basicDescription(DescriptionProgram), pListCommandOption (ptrListCommandOption), lApp(app)
 {
     try {
         initQCommandLineParser();
@@ -99,22 +106,88 @@ BasicParserArgsCmd::~BasicParserArgsCmd() noexcept
         pListCommandOption = nullptr;
     }
 }
+void BasicParserArgsCmd::showHelpInfo(int countOption) noexcept{
+    QTextStream out(stdout);
+    QStringList listStrOptionName;
+    QStringList listStrDescription;
+    out << basicDescription << "\n" << "Опции:" << "\n";
+    for (int i = 0; i < pListCommandOption->getSize(); i++) {
+        UnitCommandOption * pOneOption = (*pListCommandOption)[i];
+        QString strOut = "";
+        for (auto iter = pOneOption->getQCommandLineOption().names().begin();
+             iter!= pOneOption->getQCommandLineOption().names().end();
+             i++) {
+            if (iter->length() == 1) {
+                strOut += "-" + *iter + ", ";
+            }
+            else {
+                strOut += "--" + *iter;
+            }
+        }
+        listStrOptionName.append(strOut);
+        strOut = "";
+        listStrDescription.append(pOneOption->getQCommandLineOption().description());
+    }
+    int maxLength = 0;
+    for (auto iter = listStrOptionName.begin();
+         iter != listStrOptionName.end();
+         iter++) {
+        if (maxLength < iter->length()) {
+            maxLength = iter->length();
+        }
+    }
+    for (auto iter = listStrOptionName.begin();
+         iter != listStrOptionName.end();
+         iter++) {
+        int difLength = maxLength - iter->length()
+    }
+}
+void BasicParserArgsCmd::showVersionInfo() noexcept {
+    QTextStream out (stdout);
+    out << lApp.applicationName() + ", версия: " + lApp.applicationVersion();
+    return;
+}
+inline int BasicParserArgsCmd::checkContainsUniqueOption(int & countArg, const QString & nameOption) noexcept {
+    if (pQCommandLineParser->isSet(nameOption) && countArg == 2) {
+        if (!nameOption.compare("help")) {
+            pQCommandLineParser->showHelp(0);
+        }
+        if (!nameOption.compare("version")) {
+            pQCommandLineParser->showVersion();
+        }
+    }
+    if (pQCommandLineParser->isSet(nameOption) && countArg > 2) {
+        return 1;
+    }
+    return 0;
+}
 void BasicParserArgsCmd::initQCommandLineParser()
 {
     QString nameProgramUnit = "BasicParserArgsCmd::initQCommandLineParser()";
     pQCommandLineParser = new QCommandLineParser;
     pQCommandLineParser->setApplicationDescription(basicDescription);
-    pQCommandLineParser->addHelpOption();
-    pQCommandLineParser->addVersionOption();
+    // pQCommandLineParser->addHelpOption();
+    // pQCommandLineParser->addVersionOption();
     for (qsizetype i = 0; i < pListCommandOption->getSize(); i++) {
-        pQCommandLineParser->addOption(pListCommandOption->operator[](i)->GetQCommandLineOption());
+        pQCommandLineParser->addOption(pListCommandOption->operator[](i)->getQCommandLineOption());
     }
-    if (!pQCommandLineParser->parse(lApp.arguments())) {throw ExceptionQCommandLineParser(pQCommandLineParser->errorText(), nameProgramUnit);}
+    if (!pQCommandLineParser->parse(lApp.arguments())) {
+        throw ExceptionQCommandLineParser(pQCommandLineParser->errorText(),
+                                          nameProgramUnit);
+    }
     int countArgs = lApp.arguments().size();
-    if (pQCommandLineParser->isSet("help") && countArgs == 2) {pQCommandLineParser->showHelp(0);}
-    else {throw ExceptionHelpVersionParsing("--help , -i " , " Error : Option use with the others Option. ", nameProgramUnit);}
-    if (pQCommandLineParser->isSet("version") && countArgs == 2) {pQCommandLineParser->showVersion();}
-    else {throw ExceptionHelpVersionParsing("--version , -v " , " Error : Option use with the others Option. ", nameProgramUnit);}
+    int resultContainsOption = checkContainsUniqueOption (countArgs, QString("help"));
+    if (resultContainsOption == 1) {
+        throw ExceptionHelpVersionParsing("--help , -h " ,
+                                          "Ошбика: Опция не может использоваться с другими опциями.",
+                                          nameProgramUnit);
+    }
+    resultContainsOption = checkContainsUniqueOption (countArgs, QString("version"));
+    if (resultContainsOption == 1){
+        throw ExceptionHelpVersionParsing("--version , -v " ,
+                                          "Ошибка : Опция не может использоваться с другими опциями. Используйте --help для подробной информации",
+                                          nameProgramUnit);
+    }
 }
 
 
